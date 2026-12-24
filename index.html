@@ -1664,8 +1664,29 @@
     // Helper: extract YouTube video ID
     function getYouTubeId(url) {
       if (!url) return null;
-      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : null;
+
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase();
+        const isYouTubeHost = host === 'youtu.be'
+          || host === 'youtube.com'
+          || host.endsWith('.youtube.com')
+          || host === 'youtube-nocookie.com'
+          || host.endsWith('.youtube-nocookie.com');
+        if (!isYouTubeHost) return null;
+
+        const pathParts = parsed.pathname.split('/').filter(Boolean);
+        let videoId = parsed.searchParams.get('v');
+        if (!videoId) {
+          videoId = host === 'youtu.be'
+            ? pathParts[0]
+            : ['embed', 'shorts', 'live'].includes(pathParts[0]) ? pathParts[1] : null;
+        }
+
+        return videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId) ? videoId : null;
+      } catch (e) {
+        return null;
+      }
     }
 
     function getCategoryIcon(cat) {
@@ -1711,7 +1732,7 @@
         let thumbHtml = '';
 
         if (ytId) {
-          thumbHtml = `<img src="about:invalid#zPythonSafez" alt="${escapeHtml(item.title)}" loading="lazy" />`;
+          thumbHtml = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="Thumbnail for ${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
         } else if ((item.category === 'design' || item.category === 'logo') && item.url) {
           thumbHtml = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
         } else {
@@ -1794,7 +1815,8 @@
       } else if (item.category === 'youtube') {
         const ytId = getYouTubeId(item.url);
         if (ytId) {
-          embedStage.innerHTML = `<iframe src="about:invalid#zPythonSafez" title="${escapeHtml(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          embedStage.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" title="${escapeHtml(item.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+          embedToolbar.innerHTML = `<a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>`;
         } else {
           embedStage.innerHTML = `<div class="work-thumb-placeholder">Could not parse YouTube video ID. <a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Open Video Link</a></div>`;
         }
