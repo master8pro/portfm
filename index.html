@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Portfolio — Interactive Showcase</title>
+  <style>
+    :root {
+      --bg: #07070c;
+      --bg-elevated: #0e0e17;
+      --surface: #13131f;
+      --surface-hover: #1a1a2b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(124, 92, 255, 0.4);
+      --ink: #f4f4f9;
+      --muted: #9b9bb2;
+      --brand: #6c47ff;
+      --brand-light: #8b6dff;
+      --brand-glow: rgba(108, 71, 255, 0.28);
+      --brand-ink: #ffffff;
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(600px 600px at 10% 12%, rgba(108, 71, 255, 0.16), transparent 65%),
+        radial-gradient(520px 520px at 90% 42%, rgba(108, 71, 255, 0.12), transparent 65%),
+        radial-gradient(600px 600px at 18% 82%, rgba(108, 71, 255, 0.12), transparent 65%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 7, 12, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), #4324c7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 0 18px var(--brand-glow);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand-light);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      box-shadow: 0 6px 20px rgba(108, 71, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-light);
+      box-shadow: 0 8px 24px rgba(108, 71, 255, 0.48);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* Section spacing & headings */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-light);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .sample-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(108, 71, 255, 0.12);
+      border: 1px solid rgba(108, 71, 255, 0.35);
+      color: #c8bcff;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(2.1rem, 4.6vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-role {
+      margin: 0 0 20px;
+      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-role span {
+      color: var(--brand-light);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.95em;
+      background: var(--brand-light);
+      vertical-align: -0.1em;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-bio {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 0.98rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .social-btn:hover {
+      color: var(--ink);
+      border-color: var(--brand);
+      background: rgba(108, 71, 255, 0.18);
+    }
+
+    /* Portrait Card matching Sample.webp */
+    .portrait-frame {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, #1b1b2d 0%, #0d0d16 100%);
+      border: 1px solid var(--border);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .portrait-inner {
+      position: relative;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 35%, rgba(108, 71, 255, 0.25), #12121e 72%);
+      aspect-ratio: 4 / 4.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .portrait-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(108, 71, 255, 0.35), rgba(108, 71, 255, 0.08));
+      border: 2px solid rgba(139, 109, 255, 0.5);
+      display: grid;
+      place-items: center;
+      color: #d6ccff;
+      margin-bottom: 14px;
+    }
+
+    .portrait-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .portrait-ghost-text {
+      position: absolute;
+      right: 10px;
+      bottom: 18px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Capabilities 2x2 Grid */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .cap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cap-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .cap-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .cap-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(108, 71, 255, 0.16);
+      border: 1px solid rgba(108, 71, 255, 0.35);
+      color: var(--brand-light);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cap-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .cap-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* About / Experience Split */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .exp-card {
+      position: relative;
+      background: linear-gradient(145deg, #161626 0%, #0d0d16 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .exp-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108, 71, 255, 0.38), transparent 70%);
+      left: -40px;
+      bottom: -50px;
+      pointer-events: none;
+    }
+
+    .exp-number {
+      position: relative;
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .exp-label {
+      position: relative;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .exp-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 22px 0 26px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Portfolio Filter Pills & Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-pill {
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      box-shadow: 0 4px 16px rgba(108, 71, 255, 0.35);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .work-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      background: linear-gradient(135deg, #171728 0%, #0d0d16 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-thumb-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      color: #cfc8ff;
+    }
+
+    .work-thumb-placeholder svg {
+      width: 44px;
+      height: 44px;
+      opacity: 0.9;
+    }
+
+    .work-type-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 7, 12, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #e6e2ff;
+    }
+
+    .work-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .work-title {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .work-desc {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .work-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .work-link-btn {
+      font: inherit;
+      background: none;
+      border: none;
+      color: var(--brand-light);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+
+    .work-link-btn:hover {
+      color: #b7a3ff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+    }
+
+    /* Contact Card matching Sample.webp */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info h3 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .contact-info p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .contact-item-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(108, 71, 255, 0.14);
+      border: 1px solid rgba(108, 71, 255, 0.3);
+      color: var(--brand-light);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--brand-light);
+      box-shadow: 0 0 0 3px rgba(108, 71, 255, 0.2);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .form-status.show {
+      display: block;
+    }
+
+    .form-status.ok {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .form-status.err {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Modal / Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 4, 8, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-sm {
+      max-width: 560px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .embed-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #08080f;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .embed-stage.mobile-view {
+      max-width: 390px;
+      aspect-ratio: 9 / 15;
+      margin: 0 auto 18px;
+    }
+
+    .embed-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    .embed-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .embed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 14px;
+    }
+
+    .helper-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .mini-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+      .about-grid { grid-template-columns: 0.85fr 1.15fr; }
+      .contact-card { grid-template-columns: 0.9fr 1.1fr; padding: 42px; }
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-icon">eP</span>
+        <span>My e-Portfolio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="openAddModalBtn">+ Add Work</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Welcome to My e-Portfolio</span>
+          <h1 class="hero-title">I'm Mohd Arif</h1>
+          <p class="hero-role">A <span id="roleRotator">Web &amp; AppSheet Developer</span><span class="cursor" aria-hidden="true"></span></p>
+          <p class="hero-bio">
+            A curated digital portfolio designed to easily review all my freelance past projects, live webpage demos, AppSheet applications, YouTube videos, logos, and visual design works in one place.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#portfolio" class="btn btn-primary">Explore My Works &rarr;</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          </div>
+          <div class="social-row">
+            <span class="social-label">Find me on</span>
+            <a href="#contact" class="social-btn" aria-label="LinkedIn" title="LinkedIn (update URL in code)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="#portfolio" class="social-btn" aria-label="YouTube" title="YouTube Channel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+            <a href="#contact" class="social-btn" aria-label="Email" title="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="portrait-frame">
+            <div class="portrait-inner">
+              <div class="portrait-avatar" aria-hidden="true">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              </div>
+              <div class="portrait-caption">
+                Replace with your profile photo URL in Google Sites or HTML
+              </div>
+              <div class="portrait-ghost-text" aria-hidden="true">YOUR NAME</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Provide / Capabilities -->
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">What I Do</span>
+          <h2 class="section-title">What I Provide For You</h2>
+          <p class="section-sub">Core areas of expertise showcased across my projects and deliverables.</p>
+        </div>
+
+        <div class="capabilities-grid">
+          <div class="cap-card">
+            <div class="cap-head">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h3>Webpage Demos &amp; Frontend</h3>
+            </div>
+            <p>Interactive web applications, responsive landing pages, and functional prototypes built for real-world workflows.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-head">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <h3>AppSheet &amp; No-Code Apps</h3>
+            </div>
+            <p>Custom mobile and desktop operational apps powered by Google Workspace and AppSheet for fast data collection and reporting.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-head">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <h3>Banner, Poster &amp; Backdrop Design</h3>
+            </div>
+            <p>Event backdrops, promotional posters, digital banners, and cohesive visual branding materials for campaigns and programs.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-head">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <h3>YouTube Videos &amp; Logos</h3>
+            </div>
+            <p>Educational video productions, project walkthroughs, and verified professional logos demonstrating continuous growth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Experience -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="exp-card">
+          <div class="exp-number">X+</div>
+          <div class="exp-label">Years of Experience</div>
+          <div class="exp-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b6dff" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>Editable template — update with your years</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">About Me</span>
+          <h2 class="section-title">Transforming Ideas into Practical Digital Solutions</h2>
+          <p class="section-sub">
+            Use this section to introduce your background, strengths, and career goals to interviewers. Highlight how your blend of technical development, visual design, and multimedia production delivers measurable impact.
+          </p>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b6dff" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Interviewer-Ready
+              </h4>
+              <p>Every project opens in an interactive preview so reviewers can inspect your work without leaving the page.</p>
+            </div>
+            <div class="mini-card">
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b6dff" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Google Sites Ready
+              </h4>
+              <p>Self-contained single HTML file designed to drop straight into Google Sites via Insert &rarr; Embed &rarr; Embed code.</p>
+            </div>
+          </div>
+          <a href="#portfolio" class="btn btn-primary">Browse All Works &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Showcase -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Featured Works</span>
+          <h2 class="section-title">Transforming Ideas into Exceptional</h2>
+          <p class="section-sub">
+            Filter by category to explore embedded YouTube videos, live webpage demos, AppSheet apps, banner/poster/backdrop designs, and logos.
+          </p>
+          <div class="sample-pill">
+            Sample template items below — click "+ Add Work" to test your own links
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-bar" role="tablist" aria-label="Filter portfolio works">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="youtube">YouTube Videos</button>
+          <button type="button" class="filter-pill" data-filter="webpage">Webpage Demos</button>
+          <button type="button" class="filter-pill" data-filter="appsheet">AppSheet</button>
+          <button type="button" class="filter-pill" data-filter="design">Banners &amp; Posters</button>
+          <button type="button" class="filter-pill" data-filter="logo">Logo</button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="eyebrow">Responder Feedbacks</span>
+            <h3>Get In Touch</h3>
+            <p>
+              Reach out directly using the details below or send a quick message.
+            </p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.78rem;color:var(--muted);">Email</div>
+                  <div>maxter8pro@daum.net</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.78rem;color:var(--muted);">Location</div>
+                  <div>Kota Kinabalu, Sabah, Malaysia</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                
+               
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" action="https://formspree.io/f/xwlbwdqj" method="POST">
+            <div class="form-row">
+              <div class="field">
+                <label for="cName">Your Name</label>
+                <input id="cName" class="input" type="text" placeholder="Interviewer / Recruiter Name" required />
+              </div>
+              <div class="field">
+                <label for="cEmail">Your Email</label>
+                <input id="cEmail" class="input" type="email" placeholder="name@company.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cSubject">Subject</label>
+              <input id="cSubject" class="input" type="text" placeholder="Interview / Project Inquiry" required />
+            </div>
+            <div class="field">
+              <label for="cMessage">Your Message</label>
+              <textarea id="cMessage" class="textarea" placeholder="Write your message here..." required></textarea>
+            </div>
+            <div id="contactStatus" class="form-status" role="status"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="yearSpan"></span> My e-Portfolio &middot; Designed for Google Sites Embed
+    </div>
+  </footer>
+
+  <!-- Interactive Preview / Embed Lightbox Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="previewTitle">Project Preview</h3>
+        <button type="button" class="modal-close" id="closePreviewBtn" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="embed-toolbar" id="embedToolbar"></div>
+        <div class="embed-stage" id="embedStage"></div>
+        <p class="modal-meta" id="previewDesc"></p>
+        <div class="tag-list" id="previewTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Work Modal -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="addModalTitle">Add Portfolio Work</h3>
+        <button type="button" class="modal-close" id="closeAddBtn" aria-label="Close form">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addWorkForm" class="contact-form" novalidate>
+          <div class="field">
+            <label for="wCategory">Category</label>
+            <select id="wCategory" class="select" required>
+              <option value="youtube">YouTube Video</option>
+              <option value="webpage">Webpage Demo</option>
+              <option value="appsheet">AppSheet App</option>
+              <option value="design">Banner / Poster / Backdrop Design</option>
+              <option value="logo">Logo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wTitle">Project / Item Title</label>
+            <input id="wTitle" class="input" type="text" placeholder="e.g., Inventory Tracker AppSheet" required />
+          </div>
+          <div class="field">
+            <label for="wUrl">Embed / Link / Image URL</label>
+            <input id="wUrl" class="input" type="url" placeholder="https://..." required />
+            <div class="helper-note" id="wUrlHint">Paste a YouTube link (watch?v= or youtu.be), live webpage/AppSheet URL, or direct image URL.</div>
+          </div>
+          <div class="field">
+            <label for="wDesc">Short Description for Interviewers</label>
+            <textarea id="wDesc" class="textarea" style="min-height:80px;" placeholder="What problem did it solve? What tools did you use?" required></textarea>
+          </div>
+          <div class="field">
+            <label for="wTags">Tags (comma-separated)</label>
+            <input id="wTags" class="input" type="text" placeholder="e.g., AppSheet, Google Sheets, Automation" />
+          </div>
+          <div id="addFormStatus" class="form-status" role="status"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Add to Portfolio</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PORTFOLIO DATA 
+    // =========================================================================
+    const DEFAULT_ITEMS = [
+      {
+        id: 'sample-yt-1',
+        category: 'youtube',
+        title: 'SMK LIKAS CORPORATE VIDEO',
+        description: 'Placeholder YouTube video card. Replace the URL with your own YouTube video link to embed the player directly for interviewers.',
+        url: 'https://youtu.be/K3CnuQrmTE4',
+        tags: ['YouTube', 'Video Production'],
+        isSample: true
+      },
+      {
+        id: 'sample-web-1',
+        category: 'webpage',
+        title: 'Sabah Youth DOSM',
+        description: 'Sample of Statistic on Sabah Youth Employment & Labour Force Data being categorized according to Expertise based on Malaysia OpenDOSM for trial',
+        url: 'https://sites.google.com/view/srprojsyw?usp=sharing',
+        tags: ['HTML/CSS/JS', 'Web Demo', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-web-1',
+        category: 'webpage',
+        title: 'Festival Catur Murid Asrama Peringkat Negeri Sabah',
+        description: 'Web-based application running on Google Site for Chess Tournament',
+        url: 'https://sites.google.com/view/festivalcatur?usp=sharing',
+        tags: ['HTML/CSS/JS', 'Web Demo', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-app-1',
+        category: 'appsheet',
+        title: 'Sample: AppSheet Operations App',
+        description: 'Placeholder AppSheet application. Paste your AppSheet browser link to preview the mobile/desktop app interface.',
+        url: '',
+        tags: ['AppSheet', 'No-Code', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-1',
+        category: 'design',
+        title: 'Booklet Program Orientasi Tingkatan 1',
+        description: 'Buku Program Sekolah yang merangkumi aktiviti Program yang dilaksanakan sepanjang Orientasi Tingkatan 1 berlangsung.',
+        url: 'https://drive.google.com/file/d/1X3KatjcJsDBJyo0iomi4he3VLwf3DkNg/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+       {
+        id: 'sample-design-2',
+        category: 'design',
+        title: 'Booklet LISS Beyond The Canvas',
+        description: 'Buku Program Sekolah yang merangkumi aktiviti Program yang dilaksanakan sepanjang program berlangsung.',
+        url: 'https://drive.google.com/file/d/1sLAgP5d6b4M6VxFMEoAy4-n_U-ue64my/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+        {
+        id: 'sample-design-3',
+        category: 'design',
+        title: 'Phamplet Majlis Penetapan Target (PETA)',
+        description: 'Buku Program Sekolah yang merangkumi aktiviti Program yang dilaksanakan sepanjang program berlangsung.',
+        url: 'https://drive.google.com/file/d/1XOSiFz9hqTzZO1OPrnk5IYLcv3R5BBLw/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+       {
+        id: 'sample-design-4',
+        category: 'design',
+        title: 'Phamplet Majlis Perpisahan',
+        description: 'Buku Program Sekolah yang merangkumi aktiviti Program yang dilaksanakan sepanjang program berlangsung.',
+        url: 'https://drive.google.com/file/d/1TYh2dqbIBx69QTSoKXIptcXHIMJVDTYU/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+ {
+        id: 'sample-design-5',
+        category: 'design',
+        title: 'Skema Pemarkahan BM & English SPM',
+        description: 'Poster Program',
+        url: 'https://drive.google.com/file/d/1DzJSpZYnB2yb9BJfnXI6krxxfhtz23L3/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      
+      {
+        id: 'sample-design-6',
+        category: 'design',
+        title: 'Bengkel Teknik Menjawab K2 BM SPM 2024',
+        description: 'Poster Program',
+        url: 'https://drive.google.com/file/d/1uoRe8Z9sPmyBMCN7llxEiqTxBXYfDfvO/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-7',
+        category: 'design',
+        title: 'Merentas Desa SMK Likas',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1wwZvayctdqx5SxAMkTb6beDoi5uKieex/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-8',
+        category: 'design',
+        title: 'Pelan Induk Intervensi Kecemerlangan LISS',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/15qala9d1rJeIHCp88t3r4LNC4HKRlIox/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-9',
+        category: 'design',
+        title: 'Join Talk & Club Appreciation Installation Ceremony',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1TwJrD5lsX8fLfHFvX9ojI5y6d_B-pEAm/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-10',
+        category: 'design',
+        title: 'Backdrop Majlis Perpisahan',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1YaTkFAhH5_256zymKUn-yCdLNKlzOPZW/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-11',
+        category: 'design',
+        title: 'Backdrop Majlis Persaraan En. Low Chee Wah',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1fsMZs6tSdGfQx4kTzxVc0w0cC8CsIu3w/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-12',
+        category: 'design',
+        title: 'Backdrop Majlis Persaraan En. Mat Sani',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1tQHhV_QgJeXaBAyfU8FW0IkqWloJ6yoG/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-13',
+        category: 'design',
+        title: 'Backdrop Majlis Pn. Santhi',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1b7WY2uP3Uu8GBSmpf-1T_ANKbm09nO-h/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-14',
+        category: 'design',
+        title: 'Backdrop Move Forward 2025',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1hLQHev9WBNiY5_Muc1aHdVGVGUmvV6kf/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-15',
+        category: 'design',
+        title: 'Backdrop Move Forward 2026',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1h4v9Te4VchQ1UM8OfXgzpdZw_NsHVMjY/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-16',
+        category: 'design',
+        title: 'Backdrop Pelancaran Program Klinik Menjawab SPM Murid Asrama Anjuran KPM',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1P5_AYWh8Y4tTOCxNHkwlr4KcfHP3fW1p/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-17',
+        category: 'design',
+        title: 'Banner Kembali Ke Sekolah',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1TQQvKlGxfTdjmD85b-jhBtzTUmjKmu18/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-18',
+        category: 'design',
+        title: 'Banner Merentas Desa SMK Likas',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1ySfArQi84FyntgwKPs9fOg8Wpvg-RMe-/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-19',
+        category: 'design',
+        title: 'Family Day Banner (48" x 36" Version)',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1n80Wq1E1lex_5qMoLanY_IhXDQ0TA3SP/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-20',
+        category: 'design',
+        title: 'Family Day Banner',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1KjEfWEAuXIyeEp3sgD5pe1yskIa5zOb8/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-21',
+        category: 'design',
+        title: 'Backdrop Penetapan Target SPM & STPM 2024',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1RopgdE7z0Yq3QXNlTzpcmyn6eJVjwb0_/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-22',
+        category: 'design',
+        title: 'Backdrop Move Forward 2024',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1XCbmT6GXC7mWdKJRRJ_Vbmx6lq4p1HSG/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-23',
+        category: 'design',
+        title: 'Photobooth Canvas Design (36 x 48 inch)',
+        description: 'Photobooth',
+        url: 'https://drive.google.com/file/d/1sUA8yj_pAbm9OaChQBzUzYRI4W7d70Q8/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-24',
+        category: 'design',
+        title: 'Plat Gimik Perasmian Watikah Pelantikan',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1CrE5Hr0v_ART3pmEsePkyUROVWLoEfGJ/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-25',
+        category: 'design',
+        title: 'PPSC U12 (2 x 4 Banner)',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1TK_vnUhUpvaSPm9C8_TZl5-HGNFt6k__/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-26',
+        category: 'design',
+        title: 'PPSC U12 (4 x 10 Banner)',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1PnUO7maPHYN7Ub_nANvh6CBq56fU0Ivc/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-27',
+        category: 'design',
+        title: 'PPSC U12 (11 x 8 Banner)',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1Udk-uOgtcUZ852HPSbQffH10UWwHNnDM/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-design-28',
+        category: 'design',
+        title: 'Backdrop Watikah Pelantikan Pemimpin Sekolah 2026',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1HVi65QkC19GJ8NhR5E4OwHKdBMBCdAZm/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+       {
+        id: 'sample-design-29',
+        category: 'design',
+        title: 'Phamplet Majlis Persaraan Pn. Noor Aisah',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1qwhm6gNSkRBrDLtx8ZGDT0g7QQGOJnTV/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+       {
+        id: 'sample-design-30',
+        category: 'design',
+        title: 'PPSC U12 Poster Version',
+        description: 'Bunting Banner Program',
+        url: 'https://drive.google.com/file/d/1Y1pagGDoeR25PxcKoW9fy8l2_bsb89H6/preview',
+        tags: ['Booklet','Backdrop', 'Poster', 'Sample'],
+        isSample: true
+      },
+      {
+        id: 'sample-logo-1',
+        category: 'Logo',
+        title: 'Sample: Professional Logo',
+        description: 'Placeholder credential card. Add your Logo image URL or verification link along with the issuing organization.',
+        url: '',
+        tags: ['Logo', 'Verified'],
+        isSample: true
+      }
+    ];
+
+    const CATEGORY_META = {
+      youtube: { label: 'YouTube Video', cta: 'Watch Video' },
+      webpage: { label: 'Webpage Demo', cta: 'Launch Demo' },
+      appsheet: { label: 'AppSheet App', cta: 'Open AppSheet' },
+      design: { label: 'Banner / Poster', cta: 'View Design' },
+      logo: { label: 'Logo', cta: 'View Logo' }
+    };
+
+    const STORAGE_KEY = 'eportfolio_items_v1';
+    let items = loadItems();
+    let activeFilter = 'all';
+
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_ITEMS.slice();
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    // Role rotator in Hero
+    const roles = [
+      'Web & AppSheet Developer',
+      'Banner & Poster Designer',
+      'YouTube Content Creator'
+    ];
+    let roleIdx = 0;
+    const roleEl = document.getElementById('roleRotator');
+    setInterval(() => {
+      roleIdx = (roleIdx + 1) % roles.length;
+      roleEl.textContent = roles[roleIdx];
+    }, 3200);
+
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // Helper: extract YouTube video ID
+    function getYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function getCategoryIcon(cat) {
+      switch (cat) {
+        case 'youtube':
+          return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+        case 'webpage':
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/><circle cx="5.5" cy="5.5" r="0.8" fill="currentColor"/><circle cx="8.5" cy="5.5" r="0.8" fill="currentColor"/></svg>';
+        case 'appsheet':
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></svg>';
+        case 'design':
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+        case 'logo':
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>';
+        default:
+          return '';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render Portfolio Grid
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      const filtered = activeFilter === 'all'
+        ? items
+        : items.filter(item => item.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">No items in this category yet. Click <strong>+ Add Work</strong> above to add one.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const meta = CATEGORY_META[item.category] || { label: 'Project', cta: 'View' };
+        const ytId = item.category === 'youtube' ? getYouTubeId(item.url) : null;
+        let thumbHtml = '';
+
+        if (ytId) {
+          thumbHtml = `<img src="about:invalid#zPythonSafez" alt="${escapeHtml(item.title)}" loading="lazy" />`;
+        } else if ((item.category === 'design' || item.category === 'logo') && item.url) {
+          thumbHtml = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
+        } else {
+          thumbHtml = `
+            <div class="work-thumb-placeholder">
+              ${getCategoryIcon(item.category)}
+              <span style="font-size:0.84rem;color:var(--muted);">${item.url ? 'Click to open interactive preview' : 'Sample template card — add your URL'}</span>
+            </div>
+          `;
+        }
+
+        const tagsHtml = (item.tags || [])
+          .slice(0, 3)
+          .map(t => `<span class="tag">${escapeHtml(t)}</span>`)
+          .join('');
+
+        return `
+          <article class="work-card">
+            <div class="work-thumb" data-open-id="${escapeHtml(item.id)}">
+              <span class="work-type-badge">${escapeHtml(meta.label)}</span>
+              ${thumbHtml}
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">${escapeHtml(item.title)}</h3>
+              <p class="work-desc">${escapeHtml(item.description)}</p>
+              <div class="work-footer">
+                <div class="tag-list">${tagsHtml}</div>
+                <button type="button" class="work-link-btn" data-open-id="${escapeHtml(item.id)}">
+                  ${escapeHtml(meta.cta)} &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-id]').forEach(el => {
+        el.addEventListener('click', () => openPreview(el.getAttribute('data-open-id')));
+      });
+    }
+
+    // Filter Pill Click
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        renderPortfolio();
+      });
+    });
+
+    // Interactive Preview Modal
+    const previewModal = document.getElementById('previewModal');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewDesc = document.getElementById('previewDesc');
+    const previewTags = document.getElementById('previewTags');
+    const embedStage = document.getElementById('embedStage');
+    const embedToolbar = document.getElementById('embedToolbar');
+
+    function openPreview(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      previewTitle.textContent = item.title;
+      previewDesc.textContent = item.description;
+      previewTags.innerHTML = (item.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+      embedStage.classList.remove('mobile-view');
+      embedToolbar.innerHTML = '';
+
+      if (!item.url) {
+        embedStage.innerHTML = `
+          <div class="work-thumb-placeholder" style="max-width:440px;">
+            ${getCategoryIcon(item.category)}
+            <div style="font-weight:700;color:var(--ink);">Sample Placeholder</div>
+            <div style="font-size:0.86rem;color:var(--muted);">
+              Click <strong>+ Add Work</strong> in the top bar (or update <code>DEFAULT_ITEMS</code> in the HTML) with your real YouTube, AppSheet, Webpage, Design, or Logo URL to preview it live here.
+            </div>
+          </div>
+        `;
+      } else if (item.category === 'youtube') {
+        const ytId = getYouTubeId(item.url);
+        if (ytId) {
+          embedStage.innerHTML = `<iframe src="about:invalid#zPythonSafez" title="${escapeHtml(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          embedStage.innerHTML = `<div class="work-thumb-placeholder">Could not parse YouTube video ID. <a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Open Video Link</a></div>`;
+        }
+      } else if (item.category === 'design' || item.category === 'logo') {
+        const isImage = /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(item.url) || item.url.startsWith('data:image/');
+        if (isImage) {
+          embedStage.innerHTML = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" />`;
+        } else {
+          embedStage.innerHTML = `<iframe src="${escapeHtml(item.url)}" title="${escapeHtml(item.title)}"></iframe>`;
+        }
+        embedToolbar.innerHTML = `<span style="font-size:0.82rem;color:var(--muted);">High-resolution preview</span><a class="btn btn-secondary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Open Original &nearr;</a>`;
+      } else {
+        // Webpage Demo or AppSheet
+        embedStage.innerHTML = `<iframe src="${escapeHtml(item.url)}" title="${escapeHtml(item.title)}"></iframe>`;
+        embedToolbar.innerHTML = `
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="viewDesktopBtn">Desktop View</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="viewMobileBtn">Mobile View</button>
+          </div>
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Open in New Tab &nearr;</a>
+        `;
+        document.getElementById('viewDesktopBtn').addEventListener('click', () => embedStage.classList.remove('mobile-view'));
+        document.getElementById('viewMobileBtn').addEventListener('click', () => embedStage.classList.add('mobile-view'));
+      }
+
+      previewModal.classList.add('open');
+    }
+
+    function closePreview() {
+      previewModal.classList.remove('open');
+      embedStage.innerHTML = '';
+    }
+
+    document.getElementById('closePreviewBtn').addEventListener('click', closePreview);
+    previewModal.addEventListener('click', e => {
+      if (e.target === previewModal) closePreview();
+    });
+
+    // Add Work Modal
+    const addModal = document.getElementById('addModal');
+    const addWorkForm = document.getElementById('addWorkForm');
+    const addFormStatus = document.getElementById('addFormStatus');
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => {
+      addFormStatus.className = 'form-status';
+      addModal.classList.add('open');
+    });
+
+    function closeAddModal() {
+      addModal.classList.remove('open');
+    }
+
+    document.getElementById('closeAddBtn').addEventListener('click', closeAddModal);
+    addModal.addEventListener('click', e => {
+      if (e.target === addModal) closeAddModal();
+    });
+
+    addWorkForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const category = document.getElementById('wCategory').value;
+      const title = document.getElementById('wTitle').value.trim();
+      const url = document.getElementById('wUrl').value.trim();
+      const description = document.getElementById('wDesc').value.trim();
+      const rawTags = document.getElementById('wTags').value.trim();
+
+      if (!title || !url || !description) {
+        addFormStatus.textContent = 'Please fill in the title, URL, and description.';
+        addFormStatus.className = 'form-status show err';
+        return;
+      }
+
+      const tags = rawTags
+        ? rawTags.split(',').map(t => t.trim()).filter(Boolean)
+        : [CATEGORY_META[category].label];
+
+      items.unshift({
+        id: 'work-' + Date.now(),
+        category,
+        title,
+        description,
+        url,
+        tags,
+        isSample: false
+      });
+
+      saveItems();
+      activeFilter = 'all';
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+      });
+      renderPortfolio();
+      addWorkForm.reset();
+      closeAddModal();
+      document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+    });
+
+   // Contact Form Validation & AJAX Formspree submission
+const contactForm = document.getElementById('contactForm');
+const contactStatus = document.getElementById('contactStatus');
+
+contactForm.addEventListener('submit', async function(e) {
+  e.preventDefault(); // Prevents page reload inside the iframe
+
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const subject = document.getElementById('cSubject').value.trim();
+  const msg = document.getElementById('cMessage').value.trim();
+
+  // Basic validation check
+  if (!name || !email || !subject || !msg) {
+    contactStatus.textContent = 'Please complete all fields before sending.';
+    contactStatus.className = 'form-status show err';
+    return;
+  }
+
+  // Display sending state
+  contactStatus.textContent = 'Sending your message...';
+  contactStatus.className = 'form-status show';
+
+  // Format data as a valid JSON object for Formspree AJAX
+  const data = {
+    name: name,
+    email: email,
+    subject: subject,
+    message: msg
+  };
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      body: JSON.stringify(data),
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      }
+    });
+
+    if (response.ok) {
+      contactStatus.textContent = `Thank you, ${name}! Your message has been sent successfully.`;
+      contactStatus.className = 'form-status show ok';
+      contactForm.reset(); // Clear input fields on success
+    } else {
+      const result = await response.json();
+      if (result.errors) {
+        contactStatus.textContent = result.errors.map(error => error.message).join(", ");
+      } else {
+        contactStatus.textContent = 'Oops! There was a problem submitting your form.';
+      }
+      contactStatus.className = 'form-status show err';
+    }
+  } catch (error) {
+    contactStatus.textContent = 'Oops! There was a problem connecting to the server.';
+    contactStatus.className = 'form-status show err';
+  }
+});
+  </script>
+</body>
+</html>
