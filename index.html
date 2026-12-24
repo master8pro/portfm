@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Portfolio — Interactive Showcase</title>
+  <title>Interactive Web-based System</title>
   <style>
     :root {
       --bg: #07070c;
@@ -1302,7 +1302,7 @@
         isSample: true
       },
       {
-        id: 'sample-web-1',
+        id: 'sample-web-2',
         category: 'webpage',
         title: 'Festival Catur Murid Asrama Peringkat Negeri Sabah',
         description: 'Web-based application running on Google Site for Chess Tournament',
@@ -1592,7 +1592,7 @@
       },
       {
         id: 'sample-logo-1',
-        category: 'Logo',
+        category: 'logo',
         title: 'Sample: Professional Logo',
         description: 'Placeholder credential card. Add your Logo image URL or verification link along with the issuing organization.',
         url: '',
@@ -1618,7 +1618,23 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const seenIds = new Set();
+            return parsed
+              .filter(item => item && typeof item === 'object')
+              .map((item, index) => {
+                let id = String(item.id || `work-${index}`);
+                while (seenIds.has(id)) id = `${id}-${index}`;
+                seenIds.add(id);
+
+                return {
+                  ...item,
+                  id,
+                  category: String(item.category || '').toLowerCase(),
+                  tags: Array.isArray(item.tags) ? item.tags : []
+                };
+              });
+          }
         }
       } catch (e) {}
       return DEFAULT_ITEMS.slice();
