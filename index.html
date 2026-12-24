@@ -1286,9 +1286,9 @@
       {
         id: 'sample-yt-1',
         category: 'youtube',
-        title: 'SMK LIKAS CORPORATE VIDEO',
-        description: 'Placeholder YouTube video card. Replace the URL with your own YouTube video link to embed the player directly for interviewers.',
-        url: 'https://www.youtube.com/embed/K3CnuQrmTE4?si=TXgyGP-LbAWvqziX',
+        title: 'ALL PAST MULTIMEDIA PROJECT',
+        description: 'Browse and play videos from my multimedia project playlist.',
+        url: 'https://youtube.com/playlist?list=PLHziJlDYde30&si=EY9r0lzSopAsRBOf',
         tags: ['YouTube', 'Video Production'],
         isSample: true
       },
@@ -1618,9 +1618,14 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed)) {
+            const defaultIds = new Set(DEFAULT_ITEMS.map(item => item.id));
+            const customItems = parsed.filter(item =>
+              item && typeof item === 'object' && item.isSample !== true && !defaultIds.has(String(item.id))
+            );
+            const combinedItems = [...DEFAULT_ITEMS, ...customItems];
             const seenIds = new Set();
-            return parsed
+            return combinedItems
               .filter(item => item && typeof item === 'object')
               .map((item, index) => {
                 let id = String(item.id || `work-${index}`);
@@ -1689,6 +1694,26 @@
       }
     }
 
+    function getYouTubePlaylistId(url) {
+      if (!url) return null;
+
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase();
+        const isYouTubeHost = host === 'youtube.com'
+          || host.endsWith('.youtube.com')
+          || host === 'youtu.be'
+          || host === 'youtube-nocookie.com'
+          || host.endsWith('.youtube-nocookie.com');
+        if (!isYouTubeHost) return null;
+
+        const playlistId = parsed.searchParams.get('list');
+        return playlistId && /^[A-Za-z0-9_-]+$/.test(playlistId) ? playlistId : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function getCategoryIcon(cat) {
       switch (cat) {
         case 'youtube':
@@ -1729,10 +1754,13 @@
       grid.innerHTML = filtered.map(item => {
         const meta = CATEGORY_META[item.category] || { label: 'Project', cta: 'View' };
         const ytId = item.category === 'youtube' ? getYouTubeId(item.url) : null;
+        const playlistId = item.category === 'youtube' ? getYouTubePlaylistId(item.url) : null;
         let thumbHtml = '';
 
         if (ytId) {
           thumbHtml = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="Thumbnail for ${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
+        } else if (playlistId) {
+          thumbHtml = `<div class="work-thumb-placeholder">${getCategoryIcon(item.category)}<span style="font-size:0.84rem;color:var(--muted);">YouTube playlist · Open to browse videos</span></div>`;
         } else if ((item.category === 'design' || item.category === 'logo') && item.url) {
           thumbHtml = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
         } else {
@@ -1761,7 +1789,7 @@
               <div class="work-footer">
                 <div class="tag-list">${tagsHtml}</div>
                 <button type="button" class="work-link-btn" data-open-id="${escapeHtml(item.id)}">
-                  ${escapeHtml(meta.cta)} &rarr;
+                  ${escapeHtml(playlistId ? 'View Playlist' : meta.cta)} &rarr;
                 </button>
               </div>
             </div>
@@ -1814,7 +1842,13 @@
         `;
       } else if (item.category === 'youtube') {
         const ytId = getYouTubeId(item.url);
-        if (ytId) {
+        const playlistId = getYouTubePlaylistId(item.url);
+        if (playlistId) {
+          const embedUrl = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
+          const playlistUrl = `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`;
+          embedStage.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(item.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+          embedToolbar.innerHTML = `<a class="btn btn-secondary btn-sm" href="${playlistUrl}" target="_blank" rel="noopener noreferrer">Open Playlist on YouTube &nearr;</a>`;
+        } else if (ytId) {
           embedStage.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" title="${escapeHtml(item.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
           embedToolbar.innerHTML = `<a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>`;
         } else {
