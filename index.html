@@ -555,6 +555,92 @@
       gap: 24px;
     }
 
+    .certification-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .certification-card {
+      width: 100%;
+      padding: 22px;
+      text-align: left;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .certification-card:hover,
+    .certification-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .certification-card:focus-visible {
+      outline: 2px solid var(--brand-light);
+      outline-offset: 2px;
+    }
+
+    .certification-type {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border: 1px solid rgba(108, 71, 255, 0.35);
+      border-radius: 999px;
+      color: #c8bcff;
+      background: rgba(108, 71, 255, 0.12);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .certification-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .certification-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .certification-card .certification-issuer {
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .certification-empty {
+      grid-column: 1 / -1;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    .certification-image {
+      max-height: 360px;
+      margin: 0 auto 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+    }
+
+    .certification-preview {
+      width: 100%;
+      height: min(68vh, 680px);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+    }
+
     .work-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -951,6 +1037,7 @@
       .nav-links { display: flex; }
       .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
       .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .certification-grid { grid-template-columns: repeat(2, 1fr); }
       .mini-grid { grid-template-columns: repeat(2, 1fr); }
       .form-row { grid-template-columns: repeat(2, 1fr); }
     }
@@ -975,6 +1062,7 @@
         <a href="#home">Home</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#about">About</a>
+        <a href="#certifications">Certifications</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -1001,16 +1089,13 @@
           </div>
           <div class="social-row">
             <span class="social-label">Find me on</span>
-            <a href="#contact" class="social-btn" aria-label="LinkedIn" title="https://www.linkedin.com/in/mohd-arif-abdul-ghani-razali-48755817b/">
+            <a href="https://www.linkedin.com/in/mohd-arif-abdul-ghani-razali-48755817b/" class="social-btn" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
-            <a href="#portfolio" class="social-btn" aria-label="YouTube" title="YouTube Channel">
+            <a href="https://www.youtube.com/SRStrontium" class="social-btn" aria-label="YouTube" title="YouTube Channel" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
             </a>
-            <a href="#contact" class="social-btn" aria-label="Email" title="Email">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            </a>
-          </div>
+            </div>
         </div>
 
         <div>
@@ -1054,7 +1139,7 @@
               <div class="cap-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               </div>
-              <h3>AppSheet &amp; No-Code Apps</h3>
+              <h3>AppSheet, Coded  &amp; No-Code Apps</h3>
             </div>
             <p>Custom mobile and desktop operational apps powered by Google Workspace and AppSheet for fast data collection and reporting.</p>
           </div>
@@ -1064,9 +1149,9 @@
               <div class="cap-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
               </div>
-              <h3>Banner, Poster &amp; Backdrop Design</h3>
+              <h3>Banner, Poster, Logo &amp; Backdrop Design</h3>
             </div>
-            <p>Event backdrops, promotional posters, digital banners, and cohesive visual branding materials for campaigns and programs.</p>
+            <p>Event backdrops, promotional posters, digital banners,  and cohesive visual identity &amp; branding materials for campaigns, organizations and programs.</p>
           </div>
 
           <div class="cap-card">
@@ -1076,7 +1161,7 @@
               </div>
               <h3>YouTube Videos &amp; Logos</h3>
             </div>
-            <p>Educational video productions, project walkthroughs, and verified professional logos demonstrating continuous growth.</p>
+            <p>Educational video productions, project walkthroughs, event montage and verified professional logos demonstrating continuous growth.</p>
           </div>
         </div>
       </div>
@@ -1105,6 +1190,30 @@
           </div>
           <a href="#portfolio" class="btn btn-primary">Browse All Works &rarr;</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Credentials</span>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-sub">Browse credentials by type. Select a certificate to preview it in a window.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter certifications by type">
+          <button type="button" class="filter-pill active" data-cert-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-cert-filter="cloud" aria-pressed="false">Cloud Computing</button>
+          <button type="button" class="filter-pill" data-cert-filter="generative-ai" aria-pressed="false">Generative AI</button>
+          <button type="button" class="filter-pill" data-cert-filter="cybersecurity" aria-pressed="false">Cybersecurity</button>
+          <button type="button" class="filter-pill" data-cert-filter="software" aria-pressed="false">Software &amp; App Development</button>
+          <button type="button" class="filter-pill" data-cert-filter="digital-skills" aria-pressed="false">Digital Skills</button>
+          <button type="button" class="filter-pill" data-cert-filter="education" aria-pressed="false">Education</button>
+          <button type="button" class="filter-pill" data-cert-filter="professional" aria-pressed="false">Professional Development</button>
+        </div>
+
+        <div class="certification-grid" id="certificationGrid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1216,6 +1325,17 @@
         <p class="modal-meta" id="previewDesc"></p>
         <div class="tag-list" id="previewTags"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- Certification Details Modal -->
+  <div class="modal-backdrop" id="certificationModal" role="dialog" aria-modal="true" aria-labelledby="certificationModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="certificationModalTitle">Certification Details</h3>
+        <button type="button" class="modal-close" id="closeCertificationBtn" aria-label="Close certification details">&times;</button>
+      </div>
+      <div class="modal-body" id="certificationModalBody"></div>
     </div>
   </div>
 
@@ -1575,13 +1695,381 @@
         isSample: true
       },
       {
-        id: 'sample-logo-1',
+        id: 'logo-rotary-bw',
         category: 'logo',
-        title: 'Sample: Professional Logo',
-        description: 'Placeholder credential card. Add your Logo image URL or verification link along with the issuing organization.',
-        url: '',
-        tags: ['Logo', 'Verified'],
-        isSample: true
+        title: 'Rotary Interact Club — BW Version',
+        description: 'Black-and-white logo variant from Rotary Interact Club SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1gYSF2QZ0QpmUcoK8DnTt7WNrHCg8kc3Y&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1gYSF2QZ0QpmUcoK8DnTt7WNrHCg8kc3Y/view',
+        tags: ['Logo', 'Rotary Interact Club'],
+        isSample: false
+      },
+      {
+        id: 'logo-rotary-wb',
+        category: 'logo',
+        title: 'Rotary Interact Club — WB Version',
+        description: 'Logo variant from Rotary Interact Club SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1bJ7b8lfkf4LFdhNo_8UvQHg6FfhV3h3w&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1bJ7b8lfkf4LFdhNo_8UvQHg6FfhV3h3w/view',
+        tags: ['Logo', 'Rotary Interact Club'],
+        isSample: false
+      },
+      {
+        id: 'logo-briged-bestari',
+        category: 'logo',
+        title: 'Briged Bestari',
+        description: 'Logo artwork for Briged Bestari at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1s32Vb_n0YMBnH-zQCTZxaMEYE9L-g-M_&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1s32Vb_n0YMBnH-zQCTZxaMEYE9L-g-M_/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-exco-asrama',
+        category: 'logo',
+        title: 'EXCO Asrama',
+        description: 'Logo artwork for EXCO Asrama at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1jUPKGXSrzgzQCfzNRGAULq9Q0DERx-DB&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1jUPKGXSrzgzQCfzNRGAULq9Q0DERx-DB/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-koperator-baju',
+        category: 'logo',
+        title: 'Koperator (Baju)',
+        description: 'Logo artwork for Koperator (Baju) at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=11DaBn8MpAJlZYivf_6mzsUguqKJQwcvT&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/11DaBn8MpAJlZYivf_6mzsUguqKJQwcvT/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-koperator-dokumentasi',
+        category: 'logo',
+        title: 'Koperator (Dokumentasi)',
+        description: 'Logo artwork for Koperator (Dokumentasi) at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1M9t_peV4nx1uWUlybfW_2RgFVirO7JMi&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1M9t_peV4nx1uWUlybfW_2RgFVirO7JMi/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-pengawas-pa-system',
+        category: 'logo',
+        title: 'Pengawas PA System',
+        description: 'Logo artwork for Pengawas PA System at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=13Xvmp6DEfajuDJw7pnit8VXUcylmzCDn&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/13Xvmp6DEfajuDJw7pnit8VXUcylmzCDn/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-pengawas-pusat-sumber',
+        category: 'logo',
+        title: 'Pengawas Pusat Sumber',
+        description: 'Logo artwork for Pengawas Pusat Sumber at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=132kEUILgcEvj69hrdVcti7N-VIGKAZ6e&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/132kEUILgcEvj69hrdVcti7N-VIGKAZ6e/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-pengawas-sekolah',
+        category: 'logo',
+        title: 'Pengawas Sekolah',
+        description: 'Logo artwork for Pengawas Sekolah at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1_VPoy0CHn4Aon_GpMaMsFkN63ypae3qB&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1_VPoy0CHn4Aon_GpMaMsFkN63ypae3qB/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-pengawas-spbt',
+        category: 'logo',
+        title: 'Pengawas SPBT',
+        description: 'Logo artwork for Pengawas SPBT at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1YpfIJTecPFdcBS52qlloLs2hbWLLCzsy&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1YpfIJTecPFdcBS52qlloLs2hbWLLCzsy/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-rakan-musollah',
+        category: 'logo',
+        title: 'Rakan Musollah',
+        description: 'Logo artwork for Rakan Musollah at SMK Likas.',
+        url: 'https://drive.google.com/thumbnail?id=1D17HtGYmRS59Hmf1rm9nsTRvR-N8AOf2&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1D17HtGYmRS59Hmf1rm9nsTRvR-N8AOf2/view',
+        tags: ['Logo', 'SMK Likas'],
+        isSample: false
+      },
+      {
+        id: 'logo-nexis-variants',
+        category: 'logo',
+        title: 'NEXIS Logo — 3 Variants',
+        description: 'Three logo variants for the TVPSS Team Project (Codename: Next-Gen).',
+        url: 'https://drive.google.com/thumbnail?id=11jJFXmAbQYcxDsbdXTHqfJSwwY_Sye_5&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/11jJFXmAbQYcxDsbdXTHqfJSwwY_Sye_5/view',
+        tags: ['Logo', 'NEXIS', 'TVPSS'],
+        isSample: false
+      },
+      {
+        id: 'logo-nexis-meaning',
+        category: 'logo',
+        title: 'NEXIS Logo Meaning',
+        description: 'Logo concept and meaning for the TVPSS Team Project (Codename: Next-Gen).',
+        url: 'https://drive.google.com/thumbnail?id=1BxuSglxKqCCP5jaU8Kc3LyFXw2JCW0xv&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1BxuSglxKqCCP5jaU8Kc3LyFXw2JCW0xv/view',
+        tags: ['Logo', 'NEXIS', 'TVPSS'],
+        isSample: false
+      },
+      {
+        id: 'logo-koperasi-st-david',
+        category: 'logo',
+        title: 'Koperasi SMK Tinggi St. David Melaka',
+        description: 'Logo artwork for Koperasi SMK Tinggi St. David Melaka.',
+        url: 'https://drive.google.com/thumbnail?id=1PTUg8iaKCxQAihA97YTHG7LmC99QPidf&sz=w1000',
+        sourceUrl: 'https://drive.google.com/file/d/1PTUg8iaKCxQAihA97YTHG7LmC99QPidf/view',
+        tags: ['Logo', 'Koperasi'],
+        isSample: false
+      }
+    ];
+
+    const CERTIFICATION_CATEGORIES = [
+      { id: 'cloud', label: 'Cloud Computing' },
+      { id: 'generative-ai', label: 'Generative AI' },
+      { id: 'cybersecurity', label: 'Cybersecurity' },
+      { id: 'software', label: 'Software & App Development' },
+      { id: 'digital-skills', label: 'Digital Skills' },
+      { id: 'education', label: 'Education' },
+      { id: 'professional', label: 'Professional Development' }
+    ];
+
+    const CERTIFICATIONS = [
+      {
+        id: 'agentic-ai-for-all',
+        title: 'Agentic AI for All',
+        category: 'generative-ai',
+        issuer: 'AI Untuk Rakyat',
+        credentialUrl: 'https://drive.google.com/file/d/1TP8qRxc1XUnoSVr0kjM4LaX_FEXbqCw9/view'
+      },
+      {
+        id: 'ai-nation-2030',
+        title: 'AI Nation 2030: The Madani Approach',
+        category: 'generative-ai',
+        issuer: 'AI Untuk Rakyat',
+        credentialUrl: 'https://drive.google.com/file/d/1l_SNX6ItRZ3MSKnp6Gqz9UbK9Cnayi3U/view'
+      },
+      {
+        id: 'ai-safety',
+        title: 'AI Safety',
+        category: 'generative-ai',
+        issuer: 'AI Untuk Rakyat',
+        credentialUrl: 'https://drive.google.com/file/d/173W-HOT5s7b8KQQ_VjbocMOS5X7DvJi3/view'
+      },
+      {
+        id: 'cloud-untuk-rakyat',
+        title: 'Cloud Untuk Rakyat',
+        category: 'cloud',
+        issuer: 'AI Untuk Rakyat',
+        credentialUrl: 'https://drive.google.com/file/d/1q3X51CdSEylDyVo_70fhiZCa39vbRgvE/view'
+      },
+      {
+        id: 'cybersecurity',
+        title: 'Cybersecurity',
+        category: 'cybersecurity',
+        issuer: 'AI Untuk Rakyat',
+        credentialUrl: 'https://drive.google.com/file/d/14hO_BsBvp6ThEfkgvBwkLTa0Ne6bF5_k/view'
+      },
+      {
+        id: 'generative-ai',
+        title: 'Generative AI',
+        category: 'generative-ai',
+        issuer: 'AI Untuk Rakyat',
+        credentialUrl: 'https://drive.google.com/file/d/13tBuAIvZhTT0gH9hxkVFau3_U8jvM-Ra/view'
+      },
+      {
+        id: 'google-certified-educator-level-1',
+        title: 'Google Certified Educator — Level 1',
+        category: 'education',
+        issuer: 'Google',
+        credentialUrl: 'https://drive.google.com/file/d/17AFTfT7nzZMxjVmzJupjLBwrsZCDtCRx/view'
+      },
+      {
+        id: 'google-certified-educator-level-2',
+        title: 'Google Certified Educator — Level 2',
+        category: 'education',
+        issuer: 'Google',
+        credentialUrl: 'https://drive.google.com/file/d/1EHGUMTVbh835XxOIuI0JlEywENDRg3i_/view'
+      },
+      {
+        id: 'gemini-certified-educator',
+        title: 'Gemini Certified Educator',
+        category: 'generative-ai',
+        issuer: 'Google',
+        credentialUrl: 'https://drive.google.com/file/d/1Y530GXyuSm_MJHS6aCMuasd1RCrtW3nC/view'
+      },
+      {
+        id: 'gemini-certified-faculty',
+        title: 'Gemini Certified Faculty',
+        category: 'generative-ai',
+        issuer: 'Google',
+        credentialUrl: 'https://drive.google.com/file/d/10XepMcm1dBkeYvIGph3pMyunpAy_P4t2/view'
+      },
+      {
+        id: 'gemini-certified-student-university',
+        title: 'Gemini Certified Student University',
+        category: 'generative-ai',
+        issuer: 'Google',
+        credentialUrl: 'https://drive.google.com/file/d/1UhLow89qNQObckOAD-alb8oVE_mUM3xJ/view'
+      },
+      {
+        id: 'ibm-cloud-computing-fundamentals',
+        title: 'IBM — Cloud Computing Fundamentals',
+        category: 'cloud',
+        issuer: 'IBM SkillsBuild',
+        credentialUrl: 'https://drive.google.com/file/d/1pFjOXPajnqmMOf3y3lSLr5F8KOFO_OlF/view'
+      },
+      {
+        id: 'ibm-generative-ai',
+        title: 'IBM — Getting Started with Generative AI',
+        category: 'generative-ai',
+        issuer: 'IBM SkillsBuild',
+        credentialUrl: 'https://drive.google.com/file/d/1TpKrMDH68xLwFvfqUb5WpKU93h9aklWQ/view'
+      },
+      {
+        id: 'adobe-animate-level-1',
+        title: 'Adobe Animate CC — Level 1',
+        category: 'digital-skills',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1mXuW99H91IO75w9MCTLoQOClntjiqko9/view'
+      },
+      {
+        id: 'adobe-animate-level-2',
+        title: 'Adobe Animate CC — Level 2',
+        category: 'digital-skills',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1AqcD6WJuvHjjXxbYMYe5UU8NigAUMpbr/view'
+      },
+      {
+        id: 'android-studio-app-development',
+        title: 'Apps Development — Android Studio',
+        category: 'software',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1r5Jj-h8_Ur2D3D6nUXRJi6f1NXxZ1DnC/view'
+      },
+      {
+        id: 'conversational-english-level-3',
+        title: 'Conversational English — Level 3',
+        category: 'education',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1TyP_hnPSQ3ou7aQGsdGWBvOuGCOiCvSO/view'
+      },
+      {
+        id: 'digital-marketing-social-media',
+        title: 'Digital Marketing via Social Media',
+        category: 'digital-skills',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1IWgJF3EuS3tfvb4ox0zMMra2ta1Vq078/view'
+      },
+      {
+        id: 'react-native-mobile-app-development',
+        title: 'Hybrid Mobile App Development — React Native',
+        category: 'software',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1zC2SpFq_WCsNfgCjEXfWTZI2dCGooc7l/view'
+      },
+      {
+        id: 'powerpoint-level-2',
+        title: 'Microsoft PowerPoint — Level 2',
+        category: 'digital-skills',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1epoNmNTQaFz_3gEOeRsf6gmFRN40vRdX/view'
+      },
+      {
+        id: 'excel-level-2',
+        title: 'Microsoft Excel — Level 2',
+        category: 'digital-skills',
+        issuer: 'AMC College',
+        credentialUrl: 'https://drive.google.com/file/d/1U4FTBK9mABa3NRuFpy6LRj7kF9eM3BEJ/view'
+      },
+      {
+        id: 'gen-z-seminar',
+        title: 'Guru for the New Gen Z Seminar',
+        category: 'professional',
+        issuer: 'Various organizers',
+        credentialUrl: 'https://drive.google.com/file/d/1q2hP_b54CM6fAUCY9isLiNG_QImIbK9H/view'
+      },
+      {
+        id: 'tunas-niaga-chairman',
+        title: 'Chairman of Tunas Niaga Club',
+        category: 'professional',
+        issuer: 'Various organizers',
+        credentialUrl: 'https://drive.google.com/file/d/1KVxD89H1W_TDFth1u222Pp9NKfOJHgvL/view'
+      },
+      {
+        id: 'coding-at-school',
+        title: 'Coding@School 2017',
+        category: 'software',
+        issuer: 'Various organizers',
+        credentialUrl: 'https://drive.google.com/file/d/167HPYqnDlu84HwgbhwtNnTS5ZTbAgUvf/view'
+      },
+      {
+        id: 'cambridge-ordinary-level-english',
+        title: 'English Education Ordinary Level — Cambridge',
+        category: 'education',
+        issuer: 'Cambridge',
+        credentialUrl: 'https://drive.google.com/file/d/1xf8iFa0_OOrVSJp0AeQ-BI43dlN0kSdL/view'
+      },
+      {
+        id: 'frog-level-up-english-math',
+        title: 'Frog Level Up! English & Math — Silver Badge',
+        category: 'education',
+        issuer: 'Various organizers',
+        credentialUrl: 'https://drive.google.com/file/d/1EN6Hh5QIlXZVRMfiStq3U_cnVIqWHOEk/view'
+      },
+      {
+        id: 'hap-seng-d-code',
+        title: 'Hap Seng Group D-Code',
+        category: 'software',
+        issuer: 'Hap Seng Group',
+        credentialUrl: 'https://drive.google.com/file/d/19hrSgBy9wDVXykyYzTKSFz1fXSpNPBHD/view'
+      },
+      {
+        id: 'liaison-officer',
+        title: 'Liaison Officer',
+        category: 'professional',
+        issuer: 'Various organizers',
+        credentialUrl: 'https://drive.google.com/file/d/1QVbWsf2q8XGqkgOBSgph9xAe4b1JegsF/view'
+      },
+      {
+        id: 'pemadam-sabah',
+        title: 'PEMADAM Sabah',
+        category: 'professional',
+        issuer: 'PEMADAM Sabah',
+        credentialUrl: 'https://drive.google.com/file/d/1YMJ5g0Nq5Co3v7NP7IgqCo7jHagjw7Jq/view'
+      },
+      {
+        id: 'science-computer-project-competence',
+        title: 'Science Computer Project Competence Assessment',
+        category: 'software',
+        issuer: 'Various organizers',
+        credentialUrl: 'https://drive.google.com/file/d/1Kzpg3MvZoA41-hSI_iaoN4eCMJ1UbFzv/view'
+      },
+      {
+        id: 'sedco-entrepreneur-inspiration',
+        title: 'SEDCO Entrepreneur Inspiration Programme',
+        category: 'professional',
+        issuer: 'SEDCO',
+        credentialUrl: 'https://drive.google.com/file/d/1Zkv7q3ablAurv1Q6A22Qe__BbajMZOHV/view'
+      },
+      {
+        id: 'spm-certificate',
+        title: 'SPM Certificate',
+        category: 'education',
+        issuer: 'See certificate',
+        credentialUrl: 'https://drive.google.com/file/d/1hFIz3YMCLuyt58z2FCg1kfWzLnqaSM6M/view'
       }
     ];
 
@@ -1726,6 +2214,114 @@
         .replace(/"/g, '&quot;');
     }
 
+    function getSafeExternalUrl(value) {
+      if (!value) return '';
+
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function getGoogleDrivePreviewUrl(value) {
+      try {
+        const url = new URL(value);
+        const match = url.hostname === 'drive.google.com'
+          && url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)\/view\/?$/);
+        return match ? `https://drive.google.com/file/d/${encodeURIComponent(match[1])}/preview` : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    const certificationGrid = document.getElementById('certificationGrid');
+    const certificationModal = document.getElementById('certificationModal');
+    const certificationModalTitle = document.getElementById('certificationModalTitle');
+    const certificationModalBody = document.getElementById('certificationModalBody');
+    let activeCertificationFilter = 'all';
+    let certificationTrigger = null;
+
+    function renderCertifications() {
+      const filtered = activeCertificationFilter === 'all'
+        ? CERTIFICATIONS
+        : CERTIFICATIONS.filter(cert => cert.category === activeCertificationFilter);
+
+      if (filtered.length === 0) {
+        certificationGrid.innerHTML = '<div class="certification-empty">Certification details and verification links will appear here.</div>';
+        return;
+      }
+
+      certificationGrid.innerHTML = filtered.map(cert => {
+        const category = CERTIFICATION_CATEGORIES.find(item => item.id === cert.category);
+        const categoryLabel = category ? category.label : 'Other';
+        return `
+          <button type="button" class="certification-card" data-cert-id="${escapeHtml(cert.id)}">
+            <span class="certification-type">${escapeHtml(categoryLabel)}</span>
+            <h3>${escapeHtml(cert.title)}</h3>
+            <p class="certification-issuer">${escapeHtml(cert.issuer)}</p>
+            <p>${cert.date ? `${escapeHtml(cert.date)} · ` : ''}View details &rarr;</p>
+          </button>
+        `;
+      }).join('');
+
+      certificationGrid.querySelectorAll('[data-cert-id]').forEach(card => {
+        card.addEventListener('click', () => openCertification(card.getAttribute('data-cert-id')));
+      });
+    }
+
+    function openCertification(id) {
+      const cert = CERTIFICATIONS.find(item => item.id === id);
+      if (!cert) return;
+
+      const category = CERTIFICATION_CATEGORIES.find(item => item.id === cert.category);
+      const imageUrl = getSafeExternalUrl(cert.imageUrl);
+      const credentialUrl = getSafeExternalUrl(cert.credentialUrl);
+      const previewUrl = getGoogleDrivePreviewUrl(credentialUrl);
+      certificationTrigger = document.activeElement;
+      certificationModalTitle.textContent = cert.title;
+      certificationModalBody.innerHTML = `
+        ${previewUrl ? `<iframe class="certification-preview" src="${escapeHtml(previewUrl)}" title="${escapeHtml(cert.title)} certificate preview" loading="lazy"></iframe>` : ''}
+        ${imageUrl ? `<img class="certification-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(cert.title)} certificate" />` : ''}
+        <p class="modal-meta"><strong>Type:</strong> ${escapeHtml(category ? category.label : 'Other')}</p>
+        <p class="modal-meta"><strong>Issuer:</strong> ${escapeHtml(cert.issuer)}</p>
+        ${cert.date ? `<p class="modal-meta"><strong>Date:</strong> ${escapeHtml(cert.date)}</p>` : ''}
+        ${cert.description ? `<p class="modal-meta">${escapeHtml(cert.description)}</p>` : ''}
+        ${credentialUrl ? `<a class="btn btn-primary" href="${escapeHtml(credentialUrl)}" target="_blank" rel="noopener noreferrer">Open Certificate in Drive &nearr;</a>` : ''}
+      `;
+      certificationModal.classList.add('open');
+      document.getElementById('closeCertificationBtn').focus();
+    }
+
+    function closeCertification() {
+      certificationModal.classList.remove('open');
+      certificationModalBody.innerHTML = '';
+      if (certificationTrigger && certificationTrigger.isConnected) certificationTrigger.focus();
+      certificationTrigger = null;
+    }
+
+    document.querySelectorAll('[data-cert-filter]').forEach(button => {
+      button.addEventListener('click', () => {
+        activeCertificationFilter = button.getAttribute('data-cert-filter');
+        document.querySelectorAll('[data-cert-filter]').forEach(filter => {
+          const isActive = filter === button;
+          filter.classList.toggle('active', isActive);
+          filter.setAttribute('aria-pressed', String(isActive));
+        });
+        renderCertifications();
+      });
+    });
+
+    document.getElementById('closeCertificationBtn').addEventListener('click', closeCertification);
+    certificationModal.addEventListener('click', event => {
+      if (event.target === certificationModal) closeCertification();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && certificationModal.classList.contains('open')) closeCertification();
+    });
+    renderCertifications();
+
     // Render Portfolio Grid
     function renderPortfolio() {
       const grid = document.getElementById('portfolioGrid');
@@ -1842,13 +2438,15 @@
           embedStage.innerHTML = `<div class="work-thumb-placeholder">Could not parse YouTube video ID. <a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Open Video Link</a></div>`;
         }
       } else if (item.category === 'design' || item.category === 'logo') {
-        const isImage = /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(item.url) || item.url.startsWith('data:image/');
+        const isImage = /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(item.url)
+          || item.url.startsWith('data:image/')
+          || item.url.startsWith('https://drive.google.com/thumbnail?');
         if (isImage) {
           embedStage.innerHTML = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" />`;
         } else {
           embedStage.innerHTML = `<iframe src="${escapeHtml(item.url)}" title="${escapeHtml(item.title)}"></iframe>`;
         }
-        embedToolbar.innerHTML = `<span style="font-size:0.82rem;color:var(--muted);">High-resolution preview</span><a class="btn btn-secondary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Open Original &nearr;</a>`;
+        embedToolbar.innerHTML = `<span style="font-size:0.82rem;color:var(--muted);">High-resolution preview</span><a class="btn btn-secondary btn-sm" href="${escapeHtml(item.sourceUrl || item.url)}" target="_blank" rel="noopener noreferrer">Open Original &nearr;</a>`;
       } else {
         // Webpage Demo or AppSheet
         embedStage.innerHTML = `<iframe src="${escapeHtml(item.url)}" title="${escapeHtml(item.title)}"></iframe>`;
