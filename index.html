@@ -2479,10 +2479,13 @@
     const addWorkForm = document.getElementById('addWorkForm');
     const addFormStatus = document.getElementById('addFormStatus');
 
-    document.getElementById('openAddModalBtn').addEventListener('click', () => {
-      addFormStatus.className = 'form-status';
-      addModal.classList.add('open');
-    });
+    const openAddModalBtn = document.getElementById('openAddModalBtn');
+    if (openAddModalBtn) {
+      openAddModalBtn.addEventListener('click', () => {
+        addFormStatus.className = 'form-status';
+        addModal.classList.add('open');
+      });
+    }
 
     function closeAddModal() {
       addModal.classList.remove('open');
