@@ -33,15 +33,52 @@
 
     body {
       margin: 0;
+      position: relative;
+      isolation: isolate;
       font-family: var(--font);
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.6;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -6%;
+      z-index: -2;
+      pointer-events: none;
       background-image:
         radial-gradient(600px 600px at 10% 12%, rgba(108, 71, 255, 0.16), transparent 65%),
-        radial-gradient(520px 520px at 90% 42%, rgba(108, 71, 255, 0.12), transparent 65%),
+        radial-gradient(520px 520px at 90% 42%, rgba(80, 62, 225, 0.14), transparent 65%),
         radial-gradient(600px 600px at 18% 82%, rgba(108, 71, 255, 0.12), transparent 65%);
+      animation: ambient-background-drift 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambient-background-drift {
+      0% {
+        opacity: 0.82;
+        transform: translate3d(-1.1%, -0.6%, 0) scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: translate3d(1%, 0.5%, 0) scale(1.025);
+      }
+      100% {
+        opacity: 0.88;
+        transform: translate3d(-0.5%, 1%, 0) scale(1.01);
+      }
+    }
+
+    .particle-network {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      opacity: 0.76;
+      pointer-events: none;
+      mix-blend-mode: screen;
     }
 
     a {
@@ -530,16 +567,19 @@
       font-weight: 600;
       padding: 8px 18px;
       border-radius: 999px;
-      background: var(--surface);
+      background: rgba(19, 19, 31, 0.62);
       color: var(--muted);
       border: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: color 0.24s ease, background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
     }
 
     .filter-pill:hover {
       color: var(--ink);
       border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     .filter-pill.active {
@@ -642,19 +682,34 @@
     }
 
     .work-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      backdrop-filter: blur(18px) saturate(135%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.14);
+      animation: portfolio-card-enter 0.36s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      transition: transform 0.3s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .work-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+      border-color: rgba(139, 109, 255, 0.52);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 40px rgba(0, 0, 0, 0.32), 0 0 24px rgba(108, 71, 255, 0.12);
+    }
+
+    @keyframes portfolio-card-enter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .work-thumb {
@@ -673,6 +728,17 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1), filter 0.4s ease;
+    }
+
+    .work-thumb img.work-thumb-image--contain {
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .work-card:hover .work-thumb img:not(.work-thumb-image--contain) {
+      transform: scale(1.045);
+      filter: saturate(1.08);
     }
 
     .work-thumb-placeholder {
@@ -1047,9 +1113,27 @@
       .about-grid { grid-template-columns: 0.85fr 1.15fr; }
       .contact-card { grid-template-columns: 0.9fr 1.1fr; padding: 42px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body::before { animation: none; }
+      .particle-network { opacity: 0.28; }
+      .filter-pill,
+      .work-card,
+      .work-thumb img {
+        animation: none;
+        transition: none;
+      }
+      .filter-pill:hover,
+      .work-card:hover,
+      .work-card:hover .work-thumb img {
+        transform: none;
+      }
+    }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
+    <canvas class="particle-network" id="particleNetwork" aria-hidden="true"></canvas>
 
   <!-- Top Navigation -->
   <header class="navbar">
@@ -1402,6 +1486,7 @@
         title: 'Sabah Youth DOSM',
         description: 'Sample of Statistic on Sabah Youth Employment & Labour Force Data being categorized according to Expertise based on Malaysia OpenDOSM for trial',
         url: 'https://master8pro.github.io/sbhtalent/',
+        thumbnail: 'thumbnail-sabhtalent.jpg',
         tags: ['HTML/CSS/JS', 'Web Demo', 'Sample'],
         isSample: true
       },
@@ -1411,6 +1496,7 @@
         title: 'Festival Catur Murid Asrama Peringkat Negeri Sabah',
         description: 'Web-based application running on Google Site for Chess Tournament',
         url: 'https://sites.google.com/view/festivalcatur?usp=sharing',
+        thumbnail: 'thumbnail-festival.jpg',
         tags: ['HTML/CSS/JS', 'Web Demo', 'Sample'],
         isSample: true
       },
@@ -2225,15 +2311,25 @@
       }
     }
 
-    function getGoogleDrivePreviewUrl(value) {
+    function getGoogleDriveFileId(value) {
       try {
         const url = new URL(value);
         const match = url.hostname === 'drive.google.com'
-          && url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)\/view\/?$/);
-        return match ? `https://drive.google.com/file/d/${encodeURIComponent(match[1])}/preview` : '';
+          && url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)\/(?:view|preview)\/?$/);
+        return match ? match[1] : '';
       } catch (e) {
         return '';
       }
+    }
+
+    function getGoogleDrivePreviewUrl(value) {
+      const fileId = getGoogleDriveFileId(value);
+      return fileId ? `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview` : '';
+    }
+
+    function getGoogleDriveThumbnailUrl(value) {
+      const fileId = getGoogleDriveFileId(value);
+      return fileId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w1000` : '';
     }
 
     const certificationGrid = document.getElementById('certificationGrid');
@@ -2338,14 +2434,19 @@
         const meta = CATEGORY_META[item.category] || { label: 'Project', cta: 'View' };
         const ytId = item.category === 'youtube' ? getYouTubeId(item.url) : null;
         const playlistId = item.category === 'youtube' ? getYouTubePlaylistId(item.url) : null;
+        const driveThumbnailUrl = item.category === 'design' ? getGoogleDriveThumbnailUrl(item.url) : '';
         let thumbHtml = '';
 
-        if (ytId) {
-          thumbHtml = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="Thumbnail for ${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
+        if (item.thumbnail) {
+          thumbHtml = `<img class="work-thumb-image" src="${escapeHtml(item.thumbnail)}" alt="Preview of ${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
+        } else if (ytId) {
+          thumbHtml = `<img class="work-thumb-image" src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="Thumbnail for ${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
         } else if (playlistId) {
           thumbHtml = `<div class="work-thumb-placeholder">${getCategoryIcon(item.category)}<span style="font-size:0.84rem;color:var(--muted);">YouTube playlist · Open to browse videos</span></div>`;
         } else if ((item.category === 'design' || item.category === 'logo') && item.url) {
-          thumbHtml = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
+          const thumbClass = item.category === 'design' ? 'work-thumb-image work-thumb-image--contain' : 'work-thumb-image';
+          const thumbSrc = driveThumbnailUrl || item.url;
+          thumbHtml = `<img class="${thumbClass}" src="${escapeHtml(thumbSrc)}" alt="Preview of ${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />`;
         } else {
           thumbHtml = `
             <div class="work-thumb-placeholder">
@@ -2594,6 +2695,106 @@ contactForm.addEventListener('submit', async function(e) {
     contactStatus.className = 'form-status show err';
   }
 });
+  </script>
+  <script>
+    const particleCanvas = document.getElementById('particleNetwork');
+    const particleContext = particleCanvas.getContext('2d');
+    const particleMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const particleConnectionDistance = 150;
+    let particles = [];
+    let particleCanvasWidth = 0;
+    let particleCanvasHeight = 0;
+    let particleFrameId = 0;
+    let lastParticleFrameTime = 0;
+
+    function drawParticleNetwork() {
+      particleContext.clearRect(0, 0, particleCanvasWidth, particleCanvasHeight);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const particle = particles[i];
+
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const other = particles[j];
+          const dx = particle.x - other.x;
+          const dy = particle.y - other.y;
+          const distanceSquared = dx * dx + dy * dy;
+
+          if (distanceSquared < particleConnectionDistance * particleConnectionDistance) {
+            const opacity = (1 - Math.sqrt(distanceSquared) / particleConnectionDistance) * 0.25;
+            particleContext.beginPath();
+            particleContext.strokeStyle = `rgba(139, 109, 255, ${opacity})`;
+            particleContext.lineWidth = 0.8;
+            particleContext.moveTo(particle.x, particle.y);
+            particleContext.lineTo(other.x, other.y);
+            particleContext.stroke();
+          }
+        }
+
+        particleContext.beginPath();
+        particleContext.fillStyle = 'rgba(190, 175, 255, 0.82)';
+        particleContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        particleContext.fill();
+      }
+    }
+
+    function resizeParticleNetwork() {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      particleCanvasWidth = window.innerWidth;
+      particleCanvasHeight = window.innerHeight;
+      particleCanvas.width = Math.round(particleCanvasWidth * pixelRatio);
+      particleCanvas.height = Math.round(particleCanvasHeight * pixelRatio);
+      particleContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const count = Math.min(76, Math.max(28, Math.round((particleCanvasWidth * particleCanvasHeight) / 16000)));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * particleCanvasWidth,
+        y: Math.random() * particleCanvasHeight,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        radius: 1 + Math.random() * 0.8
+      }));
+
+      drawParticleNetwork();
+    }
+
+    function animateParticleNetwork(time) {
+      particleFrameId = 0;
+
+      if (particleMotionPreference.matches || document.hidden) {
+        drawParticleNetwork();
+        return;
+      }
+
+      if (time - lastParticleFrameTime >= 33) {
+        lastParticleFrameTime = time;
+
+        particles.forEach(particle => {
+          particle.x = (particle.x + particle.vx + particleCanvasWidth) % particleCanvasWidth;
+          particle.y = (particle.y + particle.vy + particleCanvasHeight) % particleCanvasHeight;
+        });
+
+        drawParticleNetwork();
+      }
+
+      particleFrameId = window.requestAnimationFrame(animateParticleNetwork);
+    }
+
+    function syncParticleAnimation() {
+      if (particleMotionPreference.matches || document.hidden) {
+        if (particleFrameId) window.cancelAnimationFrame(particleFrameId);
+        particleFrameId = 0;
+        drawParticleNetwork();
+      } else if (!particleFrameId) {
+        lastParticleFrameTime = 0;
+        particleFrameId = window.requestAnimationFrame(animateParticleNetwork);
+      }
+    }
+
+    window.addEventListener('resize', resizeParticleNetwork, { passive: true });
+    document.addEventListener('visibilitychange', syncParticleAnimation);
+    particleMotionPreference.addEventListener('change', syncParticleAnimation);
+    resizeParticleNetwork();
+    syncParticleAnimation();
   </script>
 </body>
 </html>
